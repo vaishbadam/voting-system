@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS voters (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    voter_code TEXT NOT NULL UNIQUE,
+    full_name TEXT NOT NULL,
+    has_voted INTEGER NOT NULL DEFAULT 0 CHECK (has_voted IN (0,1))
+);
+CREATE TABLE IF NOT EXISTS candidates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    group_name TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS votes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    voter_id INTEGER NOT NULL UNIQUE,
+    candidate_id INTEGER NOT NULL,
+    cast_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (voter_id) REFERENCES voters(id),
+    FOREIGN KEY (candidate_id) REFERENCES candidates(id)
+);
