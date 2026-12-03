@@ -1,5 +1,0 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Election Results</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
-<body><main class="wrap"><header><p class="eyebrow">ADMIN / RESULTS DEMO</p><h1>Election results</h1><p>Live totals calculated from the votes table.</p></header>
-<section class="stats"><div class="panel"><small>Registered demo voters</small><h2>{{voter_count}}</h2></div><div class="panel"><small>Votes cast</small><h2>{{voted_count}}</h2></div></section>
-<section class="panel"><h2>Candidate totals</h2><table><thead><tr><th>Candidate</th><th>Group</th><th>Votes</th></tr></thead><tbody>{% for r in results %}<tr><td>{{r.name}}</td><td>{{r.group_name}}</td><td>{{r.votes}}</td></tr>{% endfor %}</tbody></table></section>
-<p class="links"><a href="{{url_for('index')}}">← Back to voting page</a></p><p class="notice">This demo results page is public and has no admin authentication. Do not deploy it as a real election system.</p></main></body></html>
